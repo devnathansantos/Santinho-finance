@@ -1,4 +1,8 @@
-# Santinho Finance V14
+# Santinho Finance V15
+
+V15: layout reorganizado e barra de navegação Liquid Glass.
+
+## V14
 
 V14: comparação com o mês passado, previsão de saldo, plano mensal das metas e leitura de recibo (Tesseract via jsDelivr).
 

@@ -25,7 +25,7 @@ async function importFile(file){if(!file)return;const status=$("#importStatus");
 // Biometria: a senha fica cifrada com uma chave que só o autenticador do aparelho libera (extensão PRF).
 async function prf(id,salt){const c=await navigator.credentials.get({publicKey:{challenge:rand(32),allowCredentials:[{type:"public-key",id}],userVerification:"required",extensions:{prf:{eval:{first:salt}}}}});const out=c.getClientExtensionResults().prf?.results?.first;if(!out)throw new Error("prf");return crypto.subtle.importKey("raw",out,"AES-GCM",false,["encrypt","decrypt"]);}
 function paint(){const on=!!read();$("#bioToggle").textContent=on?"Desativar biometria":"Ativar biometria";$("#bioLogin").classList.toggle("hidden",!on);}
-async function toggle(){const note=m=>$("#importStatus").textContent=m;if(read()){localStorage.removeItem(BIO);paint();return note("Biometria desativada.")}
+async function toggle(){const note=m=>$("#bioStatus").textContent=m;if(read()){localStorage.removeItem(BIO);paint();return note("Biometria desativada.")}
   if(!window.PublicKeyCredential)return note("Este navegador não tem suporte a biometria.");
   const pw=prompt("Digite sua senha do app para ativar:");if(!pw)return;if(!await window.santinho.checkPassword(pw))return note("Senha incorreta.");
   try{const c=await navigator.credentials.create({publicKey:{challenge:rand(32),rp:{name:"Santinho Finance"},user:{id:rand(16),name:"santinho",displayName:"Santinho Finance"},pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required"},extensions:{prf:{}}}});

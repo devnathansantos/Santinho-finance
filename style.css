@@ -57,3 +57,30 @@ input,select,textarea{width:100%;min-width:0;border:1px solid var(--line);backgr
 @media(max-width:430px){.balance-head strong{font-size:2.15rem}.transaction-item{grid-template-columns:38px minmax(0,1fr) auto 16px}.transaction-value{font-size:.82rem}.analysis-year-select{min-width:0;width:100%}.yearly-chart{gap:3px}.yearly-chart-label{font-size:.53rem}.voice-fab{right:14px}.nav-btn small{font-size:.62rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 @supports (-webkit-touch-callout:none){.backdrop{padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom))}}
+
+/* V15: coluna única, grupos recolhíveis e barra Liquid Glass */
+.app-content{width:min(620px,100%);padding-left:16px;padding-right:16px}
+.topbar{padding-left:max(16px,calc(50% - 294px));padding-right:max(16px,calc(50% - 294px))}
+.welcome-row{margin-bottom:16px}.welcome-row p{margin:4px 0 0;font-size:.86rem;line-height:1.4}
+.balance-card{text-align:center}.balance-head{justify-content:center;position:relative}.balance-head .ghost-btn{position:absolute;right:-6px;top:-6px;display:block}
+.balance-grid>div{justify-items:center}.planning-line:empty,#projectedPlanningLine{display:none}
+.action-grid{gap:12px;margin:0 0 24px}.action-card{min-height:68px;justify-content:center;border-radius:20px}.action-card small{display:none}
+.santinho-card,.balance-card,.analysis-card,.export-card,.profile-card,.settings-card,.backup-card,.danger-card{margin-bottom:16px}
+.section-head h3{margin:4px 0;font-size:1.05rem}
+#page-analysis .analysis-hero{display:none}.analysis-summary-grid{grid-template-columns:1fr 1fr;gap:12px}
+.export-card{display:grid}
+.fold{border-radius:var(--radius);margin-bottom:16px}.fold>summary{list-style:none;cursor:pointer;padding:18px 22px;font-weight:800;display:flex;justify-content:space-between}.fold>summary::-webkit-details-marker{display:none}.fold>summary::after{content:"›";color:var(--muted);font-size:1.3rem;line-height:1;transition:transform .2s}.fold[open]>summary::after{transform:rotate(90deg)}
+.fold-body{padding:0 10px 4px}.fold-body>article{box-shadow:none;background:none;border:0;border-top:1px solid var(--line);border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;padding:18px 12px;margin:0}
+.danger-card .btn{width:100%}.danger-card{gap:10px}
+.backup-actions .btn{flex:1 1 140px}
+.bottom-nav.glass{left:50%;right:auto;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(440px,calc(100% - 24px));min-height:0;height:68px;padding:6px;border-radius:999px;isolation:isolate;
+  background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 45%,rgba(126,231,135,.07)),rgba(14,32,23,.42);
+  border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(22px) saturate(190%) brightness(1.08);-webkit-backdrop-filter:blur(22px) saturate(190%) brightness(1.08);
+  box-shadow:0 14px 40px rgba(0,0,0,.35),inset 0 1px 1px rgba(255,255,255,.35),inset 0 -1px 1px rgba(255,255,255,.1),inset 0 0 14px rgba(255,255,255,.05)}
+:root.light .bottom-nav.glass{background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,.3)),rgba(255,255,255,.35);border-color:rgba(255,255,255,.85);box-shadow:0 14px 36px rgba(30,65,45,.2),inset 0 1px 1px #fff,inset 0 -2px 6px rgba(30,65,45,.06)}
+.bottom-nav::before{content:"";position:absolute;z-index:-1;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/5);border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(126,231,135,.13));box-shadow:inset 0 1px 1px rgba(255,255,255,.45),inset 0 -1px 2px rgba(255,255,255,.12),0 4px 12px rgba(0,0,0,.18);transition:transform .45s cubic-bezier(.3,1.35,.5,1)}
+.bottom-nav:has(.nav-btn:nth-child(2).active)::before{transform:translateX(100%)}.bottom-nav:has(.nav-btn:nth-child(3).active)::before{transform:translateX(200%)}.bottom-nav:has(.nav-btn:nth-child(4).active)::before{transform:translateX(300%)}.bottom-nav:has(.nav-btn:nth-child(5).active)::before{transform:translateX(400%)}
+.nav-btn,.nav-btn.active{background:none;border-radius:999px;min-width:0;padding:0}.nav-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.voice-fab{top:calc(env(safe-area-inset-top) + 14px);bottom:auto;right:max(74px,calc(50% - 236px));width:48px;height:48px;box-shadow:none}
+.toast{bottom:calc(96px + env(safe-area-inset-bottom))}
+@media(max-width:430px){.voice-fab{right:74px}}

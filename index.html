@@ -68,14 +68,9 @@
     <div class="app-content">
       <section id="page-dashboard" class="page active">
         <div class="welcome-row">
-          <div><p class="eyebrow">DASHBOARD</p><h2>Olá, <span id="welcomeName">amigo</span>! 👋</h2></div>
+          <div><h2>Olá, <span id="welcomeName">amigo</span></h2><p id="motivation" class="muted">Pequenos hábitos, grandes resultados.</p></div>
           <img id="dashboardAvatar" class="avatar" src="logo-192.png" alt="Avatar">
         </div>
-
-        <article class="santinho-card glass">
-          <img src="logo-192.png" class="santinho-face" alt="">
-          <div><span class="eyebrow">CONSELHO DO SANTINHO</span><p id="motivation">Pequenos hábitos, grandes resultados.</p></div>
-        </article>
 
         <article class="balance-card glass">
           <div class="balance-head">
@@ -84,8 +79,8 @@
           </div>
           <p id="projectedPlanningLine" class="planning-line"></p>
           <div class="balance-grid">
-            <div><span>Entradas acumuladas</span><b id="incomeMonth">R$ 0,00</b></div>
-            <div><span>Saldo cheio</span><b id="expenseMonth">R$ 0,00</b></div>
+            <div><span>Entradas</span><b id="incomeMonth">R$ 0,00</b></div>
+            <div><span>Previsão no mês</span><b id="forecastValue">R$ 0,00</b></div><b id="expenseMonth" hidden></b>
           </div>
         </article>
 
@@ -94,19 +89,11 @@
           <button id="addIncome" class="action-card income" type="button"><span class="action-icon">+</span><span><b>Adicionar Renda</b><small>Registrar entrada</small></span></button>
         </div>
 
-        <article class="analysis-hero glass"><div><span class="muted">Previsão no fim do mês</span><strong id="forecastValue">R$ 0,00</strong></div></article>
-
-        <div class="section-head"><div><p class="eyebrow">COMPARAÇÃO</p><h3>Vs. mês passado (até hoje)</h3></div></div>
-        <div id="compareList" class="category-list glass"></div>
-
-        <div class="section-head"><div><p class="eyebrow">A VENCER</p><h3>Próximos 7 dias</h3></div></div>
+        <div class="section-head"><div><h3>A vencer em 7 dias</h3></div></div>
         <div id="upcomingList" class="invoice-list glass category-list"></div>
         <div id="budgetBox" class="hidden"><div class="section-head"><div><p class="eyebrow">ORÇAMENTO</p><h3>Limites do mês</h3></div></div><div id="budgetList" class="category-list glass"></div></div>
 
-        <div class="section-head"><div><p class="eyebrow">RESUMO</p><h3>Despesas por categoria</h3></div><button class="link-btn" data-nav="analysis" type="button">Ver análise</button></div>
-        <div id="categorySummary" class="category-list glass"></div>
-
-        <div class="section-head"><div><p class="eyebrow">RECENTES</p><h3>Últimas transações</h3></div></div>
+        <div class="section-head"><div><h3>Últimas transações</h3></div><button class="link-btn" data-nav="transactions" type="button">Ver todas</button></div>
         <div id="recentTransactions" class="transaction-list"></div>
       </section>
 
@@ -124,6 +111,10 @@
           <article class="analysis-stat glass"><span>Média mensal</span><strong id="analysisAverage">R$ 0,00</strong></article>
         </div>
 
+        <div class="section-head"><div><p class="eyebrow">COMPARAÇÃO</p><h3>Vs. mês passado (até hoje)</h3></div></div>
+        <div id="compareList" class="category-list glass"></div>
+
+        <div id="categorySummary" hidden></div>
         <article class="analysis-card glass"><div class="section-head"><div><p class="eyebrow">EVOLUÇÃO</p><h3>Gastos por mês</h3></div></div><div id="yearlyExpenseChart" class="yearly-chart"></div></article>
         <div class="analysis-insights">
           <article class="analysis-insight glass"><span>Maior gasto mensal</span><strong id="highestExpenseMonth">—</strong><small id="highestExpenseMonthValue">R$ 0,00</small></article>
@@ -133,7 +124,7 @@
         <article class="analysis-card glass"><div class="section-head"><div><p class="eyebrow">CATEGORIAS</p><h3>Onde seu dinheiro foi gasto</h3></div></div><div id="yearlyCategoryChart" class="category-list"></div></article>
         <article class="analysis-card glass"><div class="section-head"><div><p class="eyebrow">COMPARAÇÃO</p><h3>Entradas x despesas</h3></div></div><div id="incomeExpenseChart" class="income-expense-chart"></div></article>
 
-        <article class="analysis-card glass">
+        <details class="fold glass"><summary>Resumo e fatura por mês</summary><div class="fold-body"><article class="analysis-card glass">
           <div class="section-head"><div><p class="eyebrow">TABELA</p><h3>Resumo mensal</h3></div></div>
           <div class="month-picker">
             <button id="analysisPrevMonth" class="month-step" type="button" aria-label="Mês anterior">‹</button>
@@ -151,6 +142,7 @@
           <div id="monthInvoiceList" class="invoice-list"></div>
         </article>
 
+        </div></details>
         <article class="export-card glass">
           <div><p class="eyebrow">EXPORTAR</p><h3>Levar meus dados</h3><p class="muted">Exporte o resumo do ano selecionado.</p></div>
           <div class="export-actions"><button id="exportPdf" class="btn btn-secondary" type="button">PDF</button><button id="exportXlsx" class="btn btn-secondary" type="button">XLSX</button><button id="exportTxt" class="btn btn-secondary" type="button">TXT</button></div>
@@ -175,26 +167,25 @@
           <div class="profile-photo-wrap"><img id="profileAvatar" class="profile-avatar" src="logo-192.png" alt="Foto de perfil"><label class="photo-edit" for="profilePhoto">✎<input id="profilePhoto" type="file" accept="image/*" hidden></label></div>
           <div class="profile-fields"><label>Nome de usuário<input id="profileUsername" maxlength="40"></label><label>E-mail<input id="profileEmail" type="email" maxlength="120"></label><button id="saveProfile" class="btn btn-primary btn-small" type="button">Salvar perfil</button></div>
         </article>
-        <article class="settings-card glass">
+        <details class="fold glass"><summary>Aparência e segurança</summary><div class="fold-body"><article class="settings-card glass">
           <div class="setting-row"><div><b>Tema</b><small>Escolha como o aplicativo deve aparecer.</small></div><select id="themeSelect"><option value="system">Dispositivo</option><option value="light">Claro</option><option value="dark">Escuro</option></select></div>
           <div class="setting-row"><div><b>PIN de bloqueio</b><small id="pinStatus">Desativado</small></div><button id="configurePin" class="btn btn-secondary btn-small" type="button">Configurar</button></div>
-        </article>
-        <article class="backup-card glass"><p class="eyebrow">ORGANIZAÇÃO</p><div class="backup-actions"><button id="editBudgets" class="btn btn-secondary" type="button">Orçamentos</button><button id="editCategories" class="btn btn-secondary" type="button">Categorias</button><button id="importBank" class="btn btn-secondary" type="button">Importar extrato (CSV/OFX)</button><input id="importInput" type="file" accept=".csv,.ofx,text/csv" hidden></div><p id="importStatus" class="status"></p><div class="backup-actions"><button id="bioToggle" class="btn btn-secondary" type="button">Ativar biometria</button></div></article>
-        <article class="backup-card glass"><p class="eyebrow">BACKUP DE SEGURANÇA</p><h3>Leve seus dados com você</h3><p class="muted">O backup é um JSON local com perfil, transações, metas e configurações.</p><div class="backup-actions"><button id="backupNow" class="btn btn-primary" type="button">Fazer Backup Agora</button><button id="restoreData" class="btn btn-secondary" type="button">Restaurar Dados</button><input id="restoreInput" type="file" accept=".json,application/json" hidden></div><p id="lastBackupStatus" class="backup-last"></p><p id="backupStatus" class="status"></p></article>
-        <article class="backup-card glass"><p class="eyebrow">NUVEM (OPCIONAL)</p><h3>Sincronizar entre aparelhos</h3><p class="muted">Os dados são cifrados antes de sair do aparelho. Se esquecer a senha da nuvem, não há como recuperar.</p>
+        <div class="backup-actions"><button id="bioToggle" class="btn btn-secondary" type="button">Ativar biometria</button></div><p id="bioStatus" class="status"></p></article></div></details>
+        <details class="fold glass"><summary>Orçamentos, categorias e extrato</summary><div class="fold-body"><article class="backup-card glass"><p class="eyebrow">ORGANIZAÇÃO</p><div class="backup-actions"><button id="editBudgets" class="btn btn-secondary" type="button">Orçamentos</button><button id="editCategories" class="btn btn-secondary" type="button">Categorias</button><button id="importBank" class="btn btn-secondary" type="button">Importar extrato (CSV/OFX)</button><input id="importInput" type="file" accept=".csv,.ofx,text/csv" hidden></div><p id="importStatus" class="status"></p></article></div></details>
+        <details class="fold glass"><summary>Backup e nuvem</summary><div class="fold-body"><article class="backup-card glass"><p class="eyebrow">BACKUP DE SEGURANÇA</p><h3>Leve seus dados com você</h3><p class="muted">O backup é um JSON local com perfil, transações, metas e configurações.</p><div class="backup-actions"><button id="backupNow" class="btn btn-primary" type="button">Fazer Backup Agora</button><button id="restoreData" class="btn btn-secondary" type="button">Restaurar Dados</button><input id="restoreInput" type="file" accept=".json,application/json" hidden></div><p id="lastBackupStatus" class="backup-last"></p><p id="backupStatus" class="status"></p></article><article class="backup-card glass"><p class="eyebrow">NUVEM (OPCIONAL)</p><h3>Sincronizar entre aparelhos</h3><p class="muted">Os dados são cifrados antes de sair do aparelho. Se esquecer a senha da nuvem, não há como recuperar.</p>
           <div id="cloudLogin"><form id="cloudForm" class="form-stack"><input id="cloudUser" placeholder="Usuário da nuvem" autocomplete="off" autocapitalize="none" maxlength="60" required><input id="cloudPass" type="password" placeholder="Senha da nuvem (8+)" autocomplete="off" required><div class="backup-actions"><button class="btn btn-primary" type="submit">Entrar</button><button id="cloudCreate" class="btn btn-secondary" type="button">Criar conta na nuvem</button></div></form></div>
           <div id="cloudActions" class="backup-actions hidden"><button id="cloudSend" class="btn btn-secondary" type="button">Enviar</button><button id="cloudReceive" class="btn btn-secondary" type="button">Baixar</button><button id="cloudExit" class="btn btn-secondary" type="button">Desconectar</button></div>
-          <p id="cloudStatus" class="status" aria-live="polite"></p></article>
+          <p id="cloudStatus" class="status" aria-live="polite"></p></article></div></details>
         <article class="danger-card glass"><p class="eyebrow">SESSÃO</p><button id="logout" class="btn btn-secondary" type="button">Sair da conta</button><button id="removeAccount" class="btn btn-danger" type="button">Remover conta</button></article>
       </section>
     </div>
 
     <nav class="bottom-nav glass">
-      <button class="nav-btn active" data-nav="dashboard" type="button"><span>⌂</span><small>Início</small></button>
-      <button class="nav-btn" data-nav="analysis" type="button"><span>◫</span><small>Análise</small></button>
-      <button class="nav-btn" data-nav="transactions" type="button"><span>⇄</span><small>Transações</small></button>
-      <button class="nav-btn" data-nav="goals" type="button"><span>◎</span><small>Metas</small></button>
-      <button class="nav-btn" data-nav="profile" type="button"><span>●</span><small>Perfil</small></button>
+      <button class="nav-btn active" data-nav="dashboard" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg><small>Início</small></button>
+      <button class="nav-btn" data-nav="analysis" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><small>Análise</small></button>
+      <button class="nav-btn" data-nav="transactions" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><small>Transações</small></button>
+      <button class="nav-btn" data-nav="goals" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><small>Metas</small></button>
+      <button class="nav-btn" data-nav="profile" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><small>Perfil</small></button>
     </nav>
   </main>
 
