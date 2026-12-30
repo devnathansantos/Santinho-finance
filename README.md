@@ -1,4 +1,8 @@
-# Santinho Finance V17
+# Santinho Finance V18
+
+V18: saldo geral e saldo cheio, previstas por mês na análise e na fatura, lembretes para o calendário (.ics).
+
+## V17
 
 V17: guia de primeiro uso (pode pular) e atualização sem misturar versões em cache.
 

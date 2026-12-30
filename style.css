@@ -88,3 +88,6 @@ input,select,textarea{width:100%;min-width:0;border:1px solid var(--line);backgr
 .modal.guide{width:min(420px,100%);text-align:center;display:grid;gap:12px}.guide h2,.guide p{margin:0}.guide p{line-height:1.55}
 .analysis-insights,.analysis-summary-grid,.balance-grid,.action-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.analysis-insight,.analysis-stat{min-width:0;overflow-wrap:anywhere}@media(max-width:360px){.analysis-insight,.analysis-stat{padding:14px}.brand-mini span{font-size:.95rem}}
 :root.light{--income:#146c34;--expense:#b92b2b;--scheduled:#1c64ad}:root.light .link-btn,:root.light .nav-btn.active,:root.light .auth-switch,:root.light .analysis-year-label,:root.light .selected-month td:first-child{color:#146c34}
+.planned-text{color:var(--scheduled)}#projectedPlanningLine.planning-line{display:block}#projectedPlanningLine:empty{display:none}
+.analysis-summary-grid .analysis-stat:last-child{grid-column:1/-1}.yearly-chart-bar.planned{background:var(--scheduled);border-radius:999px 999px 0 0}.yearly-chart-bar.planned+.yearly-chart-bar{border-radius:0 0 5px 5px}.chart-column .yearly-chart-bar{flex:0 0 auto;min-height:0}
+.analysis-table{min-width:0;font-size:.7rem}.analysis-table th,.analysis-table td{padding:10px 5px}.analysis-table th{font-size:.58rem}.analysis-table tbody tr{cursor:pointer}.invoice-row.planned strong{color:var(--scheduled)}

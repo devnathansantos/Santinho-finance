@@ -74,13 +74,15 @@
 
         <article class="balance-card glass">
           <div class="balance-head">
-            <div><span class="muted">Saldo disponível</span><strong id="balanceValue">R$ 0,00</strong></div>
+            <div><span class="muted">Saldo geral</span><strong id="balanceValue">R$ 0,00</strong></div>
             <button id="toggleBalance" class="ghost-btn" type="button">◉</button>
           </div>
           <p id="projectedPlanningLine" class="planning-line"></p>
           <div class="balance-grid">
-            <div><span>Entradas</span><b id="incomeMonth">R$ 0,00</b></div>
-            <div><span>Previsão no mês</span><b id="forecastValue">R$ 0,00</b></div><b id="expenseMonth" hidden></b>
+            <div><span>Saldo cheio</span><b id="expenseMonth">R$ 0,00</b></div>
+            <div><span>Previstas do mês</span><b id="monthPlanned" class="planned-text">R$ 0,00</b></div>
+            <div><span>Livre neste mês</span><b id="forecastValue">R$ 0,00</b></div>
+            <div><span>Previstas no total</span><b id="plannedTotal" class="planned-text">R$ 0,00</b></div>
           </div>
         </article>
 
@@ -92,7 +94,7 @@
         <form id="quickForm" class="quick-form" autocomplete="off"><input id="quickInput" aria-label="Lançamento rápido" placeholder="Rápido: 25 lanche (+ para renda)" maxlength="80" enterkeyhint="done"><button class="btn btn-primary" type="submit">OK</button></form>
         <p id="quickStatus" class="status" aria-live="polite"></p>
 
-        <div class="section-head"><div><h3>A vencer em 7 dias</h3></div></div>
+        <div class="section-head"><div><h3>A vencer em 7 dias</h3></div><button id="exportIcs" class="link-btn" type="button">🔔 Lembretes</button></div>
         <div id="upcomingList" class="invoice-list glass category-list"></div>
         <div id="budgetBox" class="hidden"><div class="section-head"><div><p class="eyebrow">ORÇAMENTO</p><h3>Limites do mês</h3></div></div><div id="budgetList" class="category-list glass"></div></div>
 
@@ -109,11 +111,31 @@
         <article class="analysis-hero glass"><div><span class="muted">Total gasto no ano</span><strong id="analysisYearExpense">R$ 0,00</strong></div><span id="analysisYearLabel" class="analysis-year-label"></span></article>
         <div class="analysis-summary-grid">
           <article class="analysis-stat glass"><span>Entradas</span><strong id="analysisIncome">R$ 0,00</strong></article>
-          <article class="analysis-stat glass"><span>Despesas</span><strong id="analysisExpense">R$ 0,00</strong></article>
+          <article class="analysis-stat glass"><span>Saídas</span><strong id="analysisExpense">R$ 0,00</strong></article>
+          <article class="analysis-stat glass"><span>Previstas</span><strong id="analysisPlanned" class="planned-text">R$ 0,00</strong></article>
           <article class="analysis-stat glass"><span>Saldo</span><strong id="analysisBalance">R$ 0,00</strong></article>
           <article class="analysis-stat glass"><span>Média mensal</span><strong id="analysisAverage">R$ 0,00</strong></article>
         </div>
 
+        <details class="fold glass" open><summary>Resumo e fatura por mês</summary><div class="fold-body"><article class="analysis-card glass">
+          <div class="section-head"><div><p class="eyebrow">TABELA</p><h3>Resumo mensal</h3></div></div>
+          <div class="month-picker">
+            <button id="analysisPrevMonth" class="month-step" type="button" aria-label="Mês anterior">‹</button>
+            <div class="month-picker-current"><span>MÊS SELECIONADO</span><strong id="analysisMonthLabel">—</strong></div>
+            <button id="analysisNextMonth" class="month-step" type="button" aria-label="Próximo mês">›</button>
+          </div>
+          <div class="table-wrap"><table class="analysis-table"><thead><tr><th>Mês</th><th>Entradas</th><th>Saídas</th><th>Previstas</th><th>Saldo</th></tr></thead><tbody id="analysisTableBody"></tbody></table></div>
+        </article>
+
+        <article class="analysis-card glass">
+          <div class="section-head">
+            <div><p class="eyebrow">FATURA DO MÊS</p><h3 id="monthInvoiceTitle">Fatura</h3><small id="monthInvoiceIncome" class="muted"></small></div>
+            <strong id="monthInvoiceTotal" class="invoice-total">R$ 0,00</strong>
+          </div>
+          <div id="monthInvoiceList" class="invoice-list"></div>
+        </article>
+
+        </div></details>
         <div class="section-head"><div><p class="eyebrow">COMPARAÇÃO</p><h3>Vs. mês passado (até hoje)</h3></div></div>
         <div id="compareList" class="category-list glass"></div>
 
@@ -127,25 +149,7 @@
         <article class="analysis-card glass"><div class="section-head"><div><p class="eyebrow">CATEGORIAS</p><h3>Onde seu dinheiro foi gasto</h3></div></div><div id="yearlyCategoryChart" class="category-list"></div></article>
         <article class="analysis-card glass"><div class="section-head"><div><p class="eyebrow">COMPARAÇÃO</p><h3>Entradas x despesas</h3></div></div><div id="incomeExpenseChart" class="income-expense-chart"></div></article>
 
-        <details class="fold glass"><summary>Resumo e fatura por mês</summary><div class="fold-body"><article class="analysis-card glass">
-          <div class="section-head"><div><p class="eyebrow">TABELA</p><h3>Resumo mensal</h3></div></div>
-          <div class="month-picker">
-            <button id="analysisPrevMonth" class="month-step" type="button" aria-label="Mês anterior">‹</button>
-            <div class="month-picker-current"><span>MÊS SELECIONADO</span><strong id="analysisMonthLabel">—</strong></div>
-            <button id="analysisNextMonth" class="month-step" type="button" aria-label="Próximo mês">›</button>
-          </div>
-          <div class="table-wrap"><table class="analysis-table"><thead><tr><th>Mês</th><th>Entradas</th><th>Despesas</th><th>Saldo</th></tr></thead><tbody id="analysisTableBody"></tbody></table></div>
-        </article>
-
-        <article class="analysis-card glass">
-          <div class="section-head">
-            <div><p class="eyebrow">FATURA DO MÊS</p><h3 id="monthInvoiceTitle">Fatura</h3><small id="monthInvoiceIncome" class="muted"></small></div>
-            <strong id="monthInvoiceTotal" class="invoice-total">R$ 0,00</strong>
-          </div>
-          <div id="monthInvoiceList" class="invoice-list"></div>
-        </article>
-
-        </div></details>
+        
         <article class="export-card glass">
           <div><p class="eyebrow">EXPORTAR</p><h3>Levar meus dados</h3><p class="muted">Exporte o resumo do ano selecionado.</p></div>
           <div class="export-actions"><button id="exportPdf" class="btn btn-secondary" type="button">PDF</button><button id="exportXlsx" class="btn btn-secondary" type="button">XLSX</button><button id="exportTxt" class="btn btn-secondary" type="button">TXT</button></div>
