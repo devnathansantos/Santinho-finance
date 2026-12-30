@@ -21,7 +21,7 @@
   <section id="authView" class="screen auth-screen">
     <div class="auth-card glass">
       <img class="brand-logo" src="logo.png" alt="Santinho Finance">
-      <p class="eyebrow">100% LOCAL • PRIVADO</p>
+      <p class="eyebrow">LOCAL • PRIVADO</p>
       <h1 id="authTitle">Entrar no Santinho Finance</h1>
       <p id="authSubtitle" class="muted">Seus dados financeiros permanecem neste aparelho.</p>
 
@@ -170,6 +170,10 @@
           <div class="setting-row"><div><b>PIN de bloqueio</b><small id="pinStatus">Desativado</small></div><button id="configurePin" class="btn btn-secondary btn-small" type="button">Configurar</button></div>
         </article>
         <article class="backup-card glass"><p class="eyebrow">BACKUP DE SEGURANÇA</p><h3>Leve seus dados com você</h3><p class="muted">O backup é um JSON local com perfil, transações, metas e configurações.</p><div class="backup-actions"><button id="backupNow" class="btn btn-primary" type="button">Fazer Backup Agora</button><button id="restoreData" class="btn btn-secondary" type="button">Restaurar Dados</button><input id="restoreInput" type="file" accept=".json,application/json" hidden></div><p id="lastBackupStatus" class="backup-last"></p><p id="backupStatus" class="status"></p></article>
+        <article class="backup-card glass"><p class="eyebrow">NUVEM (OPCIONAL)</p><h3>Sincronizar entre aparelhos</h3><p class="muted">Os dados são cifrados antes de sair do aparelho. Se esquecer a senha da nuvem, não há como recuperar.</p>
+          <div id="cloudLogin"><form id="cloudForm" class="form-stack"><input id="cloudUser" placeholder="Usuário da nuvem" autocomplete="off" autocapitalize="none" maxlength="60" required><input id="cloudPass" type="password" placeholder="Senha da nuvem (8+)" autocomplete="off" required><div class="backup-actions"><button class="btn btn-primary" type="submit">Entrar</button><button id="cloudCreate" class="btn btn-secondary" type="button">Criar conta na nuvem</button></div></form></div>
+          <div id="cloudActions" class="backup-actions hidden"><button id="cloudSend" class="btn btn-secondary" type="button">Enviar</button><button id="cloudReceive" class="btn btn-secondary" type="button">Baixar</button><button id="cloudExit" class="btn btn-secondary" type="button">Desconectar</button></div>
+          <p id="cloudStatus" class="status" aria-live="polite"></p></article>
         <article class="danger-card glass"><p class="eyebrow">SESSÃO</p><button id="logout" class="btn btn-secondary" type="button">Sair da conta</button><button id="removeAccount" class="btn btn-danger" type="button">Remover conta</button></article>
       </section>
     </div>
@@ -185,7 +189,7 @@
 
   <div id="modalRoot" class="overlay hidden"></div>
   <div id="privacyRoot" class="overlay hidden">
-    <div class="backdrop"><article class="privacy-card glass"><img src="logo.png" class="privacy-logo" alt="Santinho Finance"><p class="eyebrow">PRIVACIDADE</p><h2>Seus dados financeiros ficam neste aparelho.</h2><p>O Santinho Finance não possui banco financeiro centralizado. Transações, metas e configurações ficam no armazenamento local do navegador.</p><p class="privacy-warning">Mantenha backups em um local confiável. Apagar os dados do navegador pode apagar seus dados financeiros.</p><button id="privacyAccept" class="btn btn-primary" type="button">Entendi</button></article></div>
+    <div class="backdrop"><article class="privacy-card glass"><img src="logo.png" class="privacy-logo" alt="Santinho Finance"><p class="eyebrow">PRIVACIDADE</p><h2>Seus dados financeiros ficam neste aparelho.</h2><p>Transações, metas e configurações ficam no navegador. A sincronização na nuvem é opcional e envia apenas dados cifrados.</p><p class="privacy-warning">Mantenha backups em um local confiável. Apagar os dados do navegador pode apagar seus dados financeiros.</p><button id="privacyAccept" class="btn btn-primary" type="button">Entendi</button></article></div>
   </div>
 
   <div id="assistantRoot" class="overlay hidden">
@@ -195,7 +199,7 @@
         <div id="assistantMessages" class="assistant-messages"></div>
         <div id="assistantSuggestions" class="assistant-suggestions"></div>
         <form id="assistantInputForm" class="assistant-input-form"><textarea id="assistantInput" rows="2" maxlength="500" placeholder="Digite ou fale com o Santinho..."></textarea><div class="assistant-input-actions"><button id="assistantMic" class="assistant-mic" type="button" aria-label="Falar com o assistente"><img src="microphone.svg" alt=""></button><button class="btn btn-primary" type="submit">Enviar</button></div></form>
-        <p class="assistant-local-note">🔒 Dados financeiros continuam somente neste aparelho.</p>
+        <p class="assistant-local-note">🔒 Dados financeiros ficam neste aparelho (ou cifrados na sua nuvem).</p>
       </article>
     </div>
   </div>
@@ -204,5 +208,6 @@
   <div id="toast" class="toast"></div>
 </div>
 <script src="app.js" defer></script>
+<script src="cloud.js" defer></script>
 </body>
 </html>

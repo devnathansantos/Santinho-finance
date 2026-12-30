@@ -41,7 +41,7 @@ Versão revisada com foco em Safari/iPhone e PWA.
 
 ## Privacidade
 
-Não há backend financeiro. Dados ficam no dispositivo em IndexedDB + localStorage.
+Dados ficam no dispositivo em IndexedDB + localStorage. A nuvem é opcional (`cloud.js` + `worker/`, Cloudflare Worker + D1) e recebe apenas dados cifrados com AES-GCM.
 
 
 ### Visualização e desempenho no PWA
