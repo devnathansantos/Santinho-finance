@@ -38,6 +38,7 @@
         <label>Confirmar senha<input id="setupPassword2" type="password" autocomplete="new-password" required minlength="6"></label>
         <button class="btn btn-primary" type="submit">Criar acesso local</button>
       </form>
+      <button id="bioLogin" class="auth-switch hidden" type="button">Entrar com biometria</button>
       <button id="toggleSetup" class="auth-switch" type="button">Criar sua conta</button>
       <div id="authMessage" class="status" aria-live="polite"></div>
     </div>
@@ -92,6 +93,10 @@
           <button id="addExpense" class="action-card expense" type="button"><span class="action-icon">−</span><span><b>Adicionar Despesa</b><small>Registrar gasto</small></span></button>
           <button id="addIncome" class="action-card income" type="button"><span class="action-icon">+</span><span><b>Adicionar Renda</b><small>Registrar entrada</small></span></button>
         </div>
+
+        <div class="section-head"><div><p class="eyebrow">A VENCER</p><h3>Próximos 7 dias</h3></div></div>
+        <div id="upcomingList" class="invoice-list glass category-list"></div>
+        <div id="budgetBox" class="hidden"><div class="section-head"><div><p class="eyebrow">ORÇAMENTO</p><h3>Limites do mês</h3></div></div><div id="budgetList" class="category-list glass"></div></div>
 
         <div class="section-head"><div><p class="eyebrow">RESUMO</p><h3>Despesas por categoria</h3></div><button class="link-btn" data-nav="analysis" type="button">Ver análise</button></div>
         <div id="categorySummary" class="category-list glass"></div>
@@ -169,6 +174,7 @@
           <div class="setting-row"><div><b>Tema</b><small>Escolha como o aplicativo deve aparecer.</small></div><select id="themeSelect"><option value="system">Dispositivo</option><option value="light">Claro</option><option value="dark">Escuro</option></select></div>
           <div class="setting-row"><div><b>PIN de bloqueio</b><small id="pinStatus">Desativado</small></div><button id="configurePin" class="btn btn-secondary btn-small" type="button">Configurar</button></div>
         </article>
+        <article class="backup-card glass"><p class="eyebrow">ORGANIZAÇÃO</p><div class="backup-actions"><button id="editBudgets" class="btn btn-secondary" type="button">Orçamentos</button><button id="editCategories" class="btn btn-secondary" type="button">Categorias</button><button id="importBank" class="btn btn-secondary" type="button">Importar extrato (CSV/OFX)</button><input id="importInput" type="file" accept=".csv,.ofx,text/csv" hidden></div><p id="importStatus" class="status"></p><div class="backup-actions"><button id="bioToggle" class="btn btn-secondary" type="button">Ativar biometria</button></div></article>
         <article class="backup-card glass"><p class="eyebrow">BACKUP DE SEGURANÇA</p><h3>Leve seus dados com você</h3><p class="muted">O backup é um JSON local com perfil, transações, metas e configurações.</p><div class="backup-actions"><button id="backupNow" class="btn btn-primary" type="button">Fazer Backup Agora</button><button id="restoreData" class="btn btn-secondary" type="button">Restaurar Dados</button><input id="restoreInput" type="file" accept=".json,application/json" hidden></div><p id="lastBackupStatus" class="backup-last"></p><p id="backupStatus" class="status"></p></article>
         <article class="backup-card glass"><p class="eyebrow">NUVEM (OPCIONAL)</p><h3>Sincronizar entre aparelhos</h3><p class="muted">Os dados são cifrados antes de sair do aparelho. Se esquecer a senha da nuvem, não há como recuperar.</p>
           <div id="cloudLogin"><form id="cloudForm" class="form-stack"><input id="cloudUser" placeholder="Usuário da nuvem" autocomplete="off" autocapitalize="none" maxlength="60" required><input id="cloudPass" type="password" placeholder="Senha da nuvem (8+)" autocomplete="off" required><div class="backup-actions"><button class="btn btn-primary" type="submit">Entrar</button><button id="cloudCreate" class="btn btn-secondary" type="button">Criar conta na nuvem</button></div></form></div>
@@ -209,5 +215,6 @@
 </div>
 <script src="app.js" defer></script>
 <script src="cloud.js" defer></script>
+<script src="extras.js" defer></script>
 </body>
 </html>

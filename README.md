@@ -1,4 +1,8 @@
-# Santinho Finance V10
+# Santinho Finance V13
+
+V13: orçamentos, contas a vencer, parcelamento, importação CSV/OFX, categorias próprias e biometria (WebAuthn PRF).
+
+## V10
 
 V10: botão **Remover conta**, login não permite mais sobrescrever a conta, e correções no assistente, XLSX, recorrências, valores, tema e aviso de privacidade.
 
