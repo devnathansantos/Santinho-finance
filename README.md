@@ -1,4 +1,12 @@
-# Santinho Finance V15
+# Santinho Finance V17
+
+V17: guia de primeiro uso (pode pular) e atualização sem misturar versões em cache.
+
+## V16
+
+V16: lançamento rápido com desfazer, troca de senha e média mensal corrigida.
+
+## V15
 
 V15: layout reorganizado e barra de navegação Liquid Glass.
 

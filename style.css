@@ -84,3 +84,7 @@ input,select,textarea{width:100%;min-width:0;border:1px solid var(--line);backgr
 .voice-fab{top:calc(env(safe-area-inset-top) + 14px);bottom:auto;right:max(74px,calc(50% - 236px));width:48px;height:48px;box-shadow:none}
 .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
 @media(max-width:430px){.voice-fab{right:74px}}
+.quick-form{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:-10px}.quick-form .btn{min-width:64px}#quickStatus{margin:6px 2px 10px}#quickStatus .link-btn{padding:0 4px}
+.modal.guide{width:min(420px,100%);text-align:center;display:grid;gap:12px}.guide h2,.guide p{margin:0}.guide p{line-height:1.55}
+.analysis-insights,.analysis-summary-grid,.balance-grid,.action-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.analysis-insight,.analysis-stat{min-width:0;overflow-wrap:anywhere}@media(max-width:360px){.analysis-insight,.analysis-stat{padding:14px}.brand-mini span{font-size:.95rem}}
+:root.light{--income:#146c34;--expense:#b92b2b;--scheduled:#1c64ad}:root.light .link-btn,:root.light .nav-btn.active,:root.light .auth-switch,:root.light .analysis-year-label,:root.light .selected-month td:first-child{color:#146c34}

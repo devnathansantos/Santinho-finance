@@ -89,6 +89,9 @@
           <button id="addIncome" class="action-card income" type="button"><span class="action-icon">+</span><span><b>Adicionar Renda</b><small>Registrar entrada</small></span></button>
         </div>
 
+        <form id="quickForm" class="quick-form" autocomplete="off"><input id="quickInput" aria-label="Lançamento rápido" placeholder="Rápido: 25 lanche (+ para renda)" maxlength="80" enterkeyhint="done"><button class="btn btn-primary" type="submit">OK</button></form>
+        <p id="quickStatus" class="status" aria-live="polite"></p>
+
         <div class="section-head"><div><h3>A vencer em 7 dias</h3></div></div>
         <div id="upcomingList" class="invoice-list glass category-list"></div>
         <div id="budgetBox" class="hidden"><div class="section-head"><div><p class="eyebrow">ORÇAMENTO</p><h3>Limites do mês</h3></div></div><div id="budgetList" class="category-list glass"></div></div>
@@ -170,12 +173,14 @@
         <details class="fold glass"><summary>Aparência e segurança</summary><div class="fold-body"><article class="settings-card glass">
           <div class="setting-row"><div><b>Tema</b><small>Escolha como o aplicativo deve aparecer.</small></div><select id="themeSelect"><option value="system">Dispositivo</option><option value="light">Claro</option><option value="dark">Escuro</option></select></div>
           <div class="setting-row"><div><b>PIN de bloqueio</b><small id="pinStatus">Desativado</small></div><button id="configurePin" class="btn btn-secondary btn-small" type="button">Configurar</button></div>
+          <div class="setting-row"><div><b>Senha do app</b><small>Também protege seus dados.</small></div><button id="changePassword" class="btn btn-secondary btn-small" type="button">Trocar</button></div>
         <div class="backup-actions"><button id="bioToggle" class="btn btn-secondary" type="button">Ativar biometria</button></div><p id="bioStatus" class="status"></p></article></div></details>
         <details class="fold glass"><summary>Orçamentos, categorias e extrato</summary><div class="fold-body"><article class="backup-card glass"><p class="eyebrow">ORGANIZAÇÃO</p><div class="backup-actions"><button id="editBudgets" class="btn btn-secondary" type="button">Orçamentos</button><button id="editCategories" class="btn btn-secondary" type="button">Categorias</button><button id="importBank" class="btn btn-secondary" type="button">Importar extrato (CSV/OFX)</button><input id="importInput" type="file" accept=".csv,.ofx,text/csv" hidden></div><p id="importStatus" class="status"></p></article></div></details>
         <details class="fold glass"><summary>Backup e nuvem</summary><div class="fold-body"><article class="backup-card glass"><p class="eyebrow">BACKUP DE SEGURANÇA</p><h3>Leve seus dados com você</h3><p class="muted">O backup é um JSON local com perfil, transações, metas e configurações.</p><div class="backup-actions"><button id="backupNow" class="btn btn-primary" type="button">Fazer Backup Agora</button><button id="restoreData" class="btn btn-secondary" type="button">Restaurar Dados</button><input id="restoreInput" type="file" accept=".json,application/json" hidden></div><p id="lastBackupStatus" class="backup-last"></p><p id="backupStatus" class="status"></p></article><article class="backup-card glass"><p class="eyebrow">NUVEM (OPCIONAL)</p><h3>Sincronizar entre aparelhos</h3><p class="muted">Os dados são cifrados antes de sair do aparelho. Se esquecer a senha da nuvem, não há como recuperar.</p>
           <div id="cloudLogin"><form id="cloudForm" class="form-stack"><input id="cloudUser" placeholder="Usuário da nuvem" autocomplete="off" autocapitalize="none" maxlength="60" required><input id="cloudPass" type="password" placeholder="Senha da nuvem (8+)" autocomplete="off" required><div class="backup-actions"><button class="btn btn-primary" type="submit">Entrar</button><button id="cloudCreate" class="btn btn-secondary" type="button">Criar conta na nuvem</button></div></form></div>
           <div id="cloudActions" class="backup-actions hidden"><button id="cloudSend" class="btn btn-secondary" type="button">Enviar</button><button id="cloudReceive" class="btn btn-secondary" type="button">Baixar</button><button id="cloudExit" class="btn btn-secondary" type="button">Desconectar</button></div>
           <p id="cloudStatus" class="status" aria-live="polite"></p></article></div></details>
+        <button id="openGuide" class="auth-switch" type="button" style="margin:0 0 16px">Ver o guia de primeiro uso</button>
         <article class="danger-card glass"><p class="eyebrow">SESSÃO</p><button id="logout" class="btn btn-secondary" type="button">Sair da conta</button><button id="removeAccount" class="btn btn-danger" type="button">Remover conta</button></article>
       </section>
     </div>
