@@ -1,4 +1,8 @@
-# Santinho Finance V18
+# Santinho Finance V19
+
+V19: botão + central para adicionar despesa ou renda.
+
+## V18
 
 V18: saldo geral e saldo cheio, previstas por mês na análise e na fatura, lembretes para o calendário (.ics).
 
