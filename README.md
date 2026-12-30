@@ -1,4 +1,8 @@
-# Santinho Finance V13
+# Santinho Finance V14
+
+V14: comparação com o mês passado, previsão de saldo, plano mensal das metas e leitura de recibo (Tesseract via jsDelivr).
+
+## V13
 
 V13: orçamentos, contas a vencer, parcelamento, importação CSV/OFX, categorias próprias e biometria (WebAuthn PRF).
 

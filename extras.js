@@ -36,5 +36,20 @@ async function login(){const c=read();if(!c)return;try{const pw=new TextDecoder(
     const snap=JSON.parse(localStorage.getItem("santinho-finance-snapshot-v1")||"null");$("#loginIdentifier").value=snap?.credentials?.identifier||"";$("#loginPassword").value=pw;$("#loginForm").requestSubmit();
   }catch{$("#authMessage").textContent="Biometria não confirmada. Use a senha."}}
 
+// Recibo: OCR no próprio aparelho (Tesseract, baixado só quando usado; a foto não sai do celular).
+const CDN="https://cdn.jsdelivr.net/npm/";
+function loadOcr(){if(window.Tesseract)return Promise.resolve();return new Promise((res,rej)=>{const s=document.createElement("script");s.src=CDN+"tesseract.js@7.0.0/dist/tesseract.min.js";s.integrity="sha384-2BQ3U3OdKOb0Uczxqr41I9UvZkzr4V9Hv8uSzMMZAlmhsFClvdZX5wi5fDCzG+tM";s.crossOrigin="anonymous";s.onload=res;s.onerror=()=>{s.remove();rej()};document.head.appendChild(s)});}
+function receipt(text){const lines=text.split("\n"),values=l=>(l.match(/\d{1,3}(?:\.\d{3})*\s?,\s?\d{2}(?!\d)/g)||[]).map(v=>money(v.replace(/\s/g,"")));
+  const totals=lines.filter(l=>/total|valor a pagar|valor pago/i.test(l)&&!/sub|tribut|imposto|desconto|itens/i.test(l)).flatMap(values),all=lines.flatMap(values),d=text.match(/(\d{2})\/(\d{2})\/(\d{4})/);
+  return{amount:totals.length?Math.max(...totals):all.length?Math.max(...all):0,date:d?`${d[3]}-${d[2]}-${d[1]}`:"",name:(lines.map(l=>l.trim()).find(l=>/[a-zà-ú]{3}/i.test(l))||"").slice(0,60)};}
+async function scan(file){if(!file)return;const form=$("#modalForm"),note=m=>{const x=form?.querySelector("#scanStatus");if(x)x.textContent=m};let worker;try{note("Lendo... (na 1ª vez baixa alguns MB)");await loadOcr();
+    worker=await Tesseract.createWorker("por",1,{workerPath:CDN+"tesseract.js@7.0.0/dist/worker.min.js",corePath:CDN+"tesseract.js-core@7.0.0",langPath:CDN+"@tesseract.js-data/por@1.0.0/4.0.0_best_int"});
+    const r=receipt((await worker.recognize(file)).data.text);if(!form.isConnected)return;const f=form.elements;
+    if(r.amount)f.amount.value=r.amount.toFixed(2).replace(".",",");if(r.date)f.date.value=r.date;if(r.name&&!f.description.value)f.description.value=r.name;const cat=window.santinho.category(r.name);if(cat!=="Outros")f.category.value=cat;
+    note(r.amount?"Confira os campos antes de salvar.":"Não achei o valor. Preencha à mão.");
+  }catch{note("Não consegui ler. Verifique a internet ou preencha à mão.")}finally{worker?.terminate()}}
+document.addEventListener("click",e=>{if(e.target.id==="scanReceipt")$("#scanInput").click()});
+document.addEventListener("change",e=>{if(e.target.id==="scanInput")scan(e.target.files?.[0])});
+
 document.addEventListener("DOMContentLoaded",()=>{$("#importBank").onclick=()=>$("#importInput").click();$("#importInput").onchange=e=>importFile(e.target.files?.[0]);$("#bioToggle").onclick=toggle;$("#bioLogin").onclick=login;paint();});
 })();
