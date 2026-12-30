@@ -24,7 +24,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 input,select,textarea{width:100%;min-width:0;border:1px solid var(--line);background:rgba(0,0,0,.14);color:var(--text);border-radius:14px;padding:12px 13px;outline:none}
 :root.light input,:root.light select,:root.light textarea{background:rgba(255,255,255,.72)}
 .btn{min-height:46px;border:0;border-radius:15px;padding:11px 16px;font-weight:800;cursor:pointer;transition:transform .15s ease,filter .15s ease}.btn:active{transform:scale(.98)}
-.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#07110c}.btn-secondary{background:rgba(255,255,255,.07);border:1px solid var(--line)}.btn-small{min-height:40px;padding:9px 13px;font-size:.84rem}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#07110c}.btn-secondary{background:rgba(255,255,255,.07);border:1px solid var(--line)}.btn-danger{background:transparent;border:1px solid var(--expense);color:var(--expense)}.btn-small{min-height:40px;padding:9px 13px;font-size:.84rem}
 .auth-switch{display:block;width:100%;margin-top:16px;padding:13px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.045);color:var(--accent);font-weight:800;cursor:pointer}.pin-input{text-align:center;font-size:1.6rem;letter-spacing:.35em}
 .app-shell{min-height:var(--app-vh,100vh)}.app-content{width:min(980px,100%);margin:0 auto;padding:calc(var(--top) + 22px) 18px calc(var(--nav) + 76px + env(safe-area-inset-bottom))}
 .topbar{position:fixed;z-index:40;top:0;left:0;right:0;height:calc(var(--top) + env(safe-area-inset-top));padding:env(safe-area-inset-top) 18px 0;display:flex;align-items:center;justify-content:space-between;border-radius:0 0 28px 28px}

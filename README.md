@@ -1,4 +1,8 @@
-# Santinho Finance V9
+# Santinho Finance V10
+
+V10: botão **Remover conta**, login não permite mais sobrescrever a conta, e correções no assistente, XLSX, recorrências, valores, tema e aviso de privacidade.
+
+## Versão anterior (V9)
 
 Versão revisada com foco em Safari/iPhone e PWA.
 
