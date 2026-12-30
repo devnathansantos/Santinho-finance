@@ -18,6 +18,8 @@ export default {
       const row = await env.DB.prepare("SELECT * FROM accounts WHERE user=?").bind(user).first();
 
       if (path === "/register" && req.method === "POST") {
+        const { invite } = await req.json().catch(() => ({}));
+        if (!env.INVITE || String(invite || "").trim() !== env.INVITE) return out({ error: "Código de convite inválido." }, 403);
         if (row) return out({ error: "Esse usuário já existe." }, 409);
         const { n } = await env.DB.prepare("SELECT COUNT(*) n FROM accounts").first();
         if (n >= 20) return out({ error: "Limite de contas atingido." }, 403);

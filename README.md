@@ -41,7 +41,7 @@ Versão revisada com foco em Safari/iPhone e PWA.
 
 ## Privacidade
 
-Dados ficam no dispositivo em IndexedDB + localStorage. A nuvem é opcional (`cloud.js` + `worker/`, Cloudflare Worker + D1) e recebe apenas dados cifrados com AES-GCM.
+Dados ficam no dispositivo em IndexedDB + localStorage. A nuvem é opcional (`cloud.js` + `worker/`, Cloudflare Worker + D1) e recebe apenas dados cifrados com AES-GCM. Criar conta exige o código de convite (segredo `INVITE` do Worker). Os dados locais também ficam cifrados com a senha do app.
 
 
 ### Visualização e desempenho no PWA
